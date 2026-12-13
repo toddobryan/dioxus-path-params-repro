@@ -1,0 +1,22 @@
+[package]
+name = "dioxus-path-params-repro"
+version = "0.1.0"
+edition = "2024"
+
+# Standalone: not part of any enclosing workspace.
+[workspace]
+
+[dependencies]
+dioxus = { version = "=0.7.10", features = ["fullstack"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+
+[features]
+server = ["dioxus/server"]
+
+[[bin]]
+name = "server"
+required-features = ["server"]
+
+[[bin]]
+name = "client"
